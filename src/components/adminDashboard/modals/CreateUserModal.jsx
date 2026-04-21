@@ -295,7 +295,7 @@ export const CreateUserModal = ({ isOpen, onClose, onSuccess }) => {
                                         <span className="ml-2 font-normal text-slate-400">(debe tener al menos 15 años)</span>
                                     </label>
                                     <DatePicker
-                                        selected={formData.birth_date ? new Date(formData.birth_date) : null}
+                                        selected={formData.birth_date ? new Date(formData.birth_date + 'T00:00:00') : null}
                                         onChange={(date) => {
                                             if (date) {
                                                 const year = date.getFullYear();

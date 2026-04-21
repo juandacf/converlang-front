@@ -129,7 +129,7 @@ export function SignUp() {
       if (!formData.birth_date) {
         newErrors.birth_date = "Requerido";
       } else {
-        const birthDate = new Date(formData.birth_date);
+        const birthDate = new Date(formData.birth_date + 'T00:00:00');
         const today = new Date();
         let age = today.getFullYear() - birthDate.getFullYear();
         const monthDiff = today.getMonth() - birthDate.getMonth();
@@ -336,7 +336,7 @@ export function SignUp() {
               <Calendar size={14} className="icon" /> Fecha de nacimiento
             </label>
             <DatePicker
-              selected={formData.birth_date ? new Date(formData.birth_date) : null}
+              selected={formData.birth_date ? new Date(formData.birth_date + 'T00:00:00') : null}
               onChange={(date) => {
                 if (date) {
                   const year = date.getFullYear();
