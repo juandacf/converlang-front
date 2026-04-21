@@ -48,7 +48,8 @@ import {
   Settings,
   LogOut,
   ChevronDown,
-  Lock
+  Lock,
+  ShieldCheck
 } from 'lucide-react';
 import {
   LineChart,
@@ -930,15 +931,36 @@ export function AdminDashboard() {
         <div className="h-16 flex items-center justify-center border-b border-slate-100">
           <div className="flex items-center justify-center w-full px-4">
             {sidebarOpen ? (
-              <img
-                src="/assets/img/converlang_horizontal.png"
-                alt="ConverLang Logo"
-                className="h-64 w-auto object-contain"
-              />
+              <span
+                className="text-2xl font-extrabold tracking-tight select-none"
+                style={{
+                  background: 'linear-gradient(135deg, #6366f1, #8b5cf6, #a855f7)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundSize: '200% 200%',
+                  animation: 'gradientShift 3s ease infinite',
+                }}
+              >
+                converlang
+              </span>
             ) : (
-              <Globe className="w-8 h-8 text-indigo-600" />
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center shadow-md transition-transform duration-300 hover:scale-110"
+                style={{
+                  background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+                }}
+              >
+                <ShieldCheck className="w-5 h-5 text-white" />
+              </div>
             )}
           </div>
+          <style>{`
+            @keyframes gradientShift {
+              0% { background-position: 0% 50%; }
+              50% { background-position: 100% 50%; }
+              100% { background-position: 0% 50%; }
+            }
+          `}</style>
         </div>
 
         <nav className="flex-1 p-4 space-y-2">
