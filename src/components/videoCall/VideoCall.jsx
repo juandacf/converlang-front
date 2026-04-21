@@ -47,8 +47,8 @@ export default function VideoCall() {
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState("");
 
-  // Nuevo state para la corrección gramatical (Paso 5)
-  const [grammarFeedback, setGrammarFeedback] = useState(null);
+  // Queue de correcciones gramaticales (Paso 5)
+  const [grammarQueue, setGrammarQueue] = useState([]);
 
   const [alertState, setAlertState] = useState({
     isOpen: false,
@@ -400,16 +400,15 @@ export default function VideoCall() {
     socket.on("grammar_correction", (data) => {
       // Solo mostramos si hay un error real
       if (data.correction && data.correction.hasError) {
-        setGrammarFeedback({
-          original: data.originalText,
-          correction: data.correction.correction,
-          explanation: data.correction.explanation
-        });
-
-        // Desaparecer el feedback después de 10 segundos
-        setTimeout(() => {
-          setGrammarFeedback(null);
-        }, 10000);
+        setGrammarQueue((prev) => [
+          ...prev,
+          {
+            id: Date.now() + Math.random(),
+            original: data.originalText,
+            correction: data.correction.correction,
+            explanation: data.correction.explanation,
+          },
+        ]);
       }
     });
 
@@ -793,40 +792,39 @@ export default function VideoCall() {
             </div>
 
             {/* Overlay de la corrección gramatical de la IA (Paso 5) */}
-            {grammarFeedback && (
-              <div style={{
-                position: 'absolute',
-                bottom: '80px', // Justo por encima de los controles
-                left: '50%',
-                transform: 'translateX(-50%)',
-                backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                color: 'white',
-                padding: '15px 25px',
-                borderRadius: '12px',
-                zIndex: 100,
-                width: '80%',
-                maxWidth: '600px',
-                boxShadow: '0 4px 15px rgba(0,0,0,0.5)',
-                borderLeft: '4px solid #f39c12'
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#f39c12', textTransform: 'uppercase', letterSpacing: '1px' }}>
+            {grammarQueue.length > 0 && (
+              <div className="grammarOverlay">
+                <div className="grammarHeader">
+                  <span className="grammarLabel">
                     🤖 IA Correction
+                    {grammarQueue.length > 1 && (
+                      <span className="grammarCounter">1 / {grammarQueue.length}</span>
+                    )}
                   </span>
                   <button
-                    onClick={() => setGrammarFeedback(null)}
-                    style={{ background: 'none', border: 'none', color: 'white', cursor: 'pointer', fontSize: '16px' }}>
+                    className="grammarDismissBtn"
+                    onClick={() => setGrammarQueue((prev) => prev.slice(1))}
+                    title="Descartar"
+                  >
                     ✕
                   </button>
                 </div>
-                <div style={{ fontSize: '14px', marginBottom: '4px', opacity: 0.7 }}>
-                  <span style={{ textDecoration: 'line-through' }}>"{grammarFeedback.original}"</span>
+                <div className="grammarOriginal">
+                  <span className="grammarStrike">"{grammarQueue[0].original}"</span>
                 </div>
-                <div style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '8px' }}>
-                  ✨ "{grammarFeedback.correction}"
+                <div className="grammarCorrected">
+                  ✨ "{grammarQueue[0].correction}"
                 </div>
-                <div style={{ fontSize: '14px', fontStyle: 'italic', opacity: 0.9 }}>
-                  💡 {grammarFeedback.explanation}
+                <div className="grammarExplanation">
+                  💡 {grammarQueue[0].explanation}
+                </div>
+                <div className="grammarActions">
+                  <button
+                    className="grammarAcceptBtn"
+                    onClick={() => setGrammarQueue((prev) => prev.slice(1))}
+                  >
+                    ✅ Aceptar
+                  </button>
                 </div>
               </div>
             )}

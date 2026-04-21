@@ -508,6 +508,168 @@ body {
 }
 
 /* ================================
+   GRAMMAR CORRECTION OVERLAY
+================================ */
+@keyframes grammarSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.grammarOverlay {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+
+  width: 85%;
+  max-width: 560px;
+
+  background: rgba(15, 15, 20, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #fff;
+
+  padding: 16px 20px;
+  border-radius: 14px;
+  border-left: 4px solid #f59e0b;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+
+  animation: grammarSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.grammarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.grammarLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: #f59e0b;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grammarCounter {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.grammarDismissBtn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.grammarDismissBtn:hover {
+  background: rgba(239, 68, 68, 0.5);
+}
+
+.grammarOriginal {
+  font-size: 13px;
+  margin-bottom: 6px;
+  opacity: 0.6;
+}
+
+.grammarStrike {
+  text-decoration: line-through;
+  text-decoration-color: rgba(239, 68, 68, 0.7);
+}
+
+.grammarCorrected {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #a5f3fc;
+}
+
+.grammarExplanation {
+  font-size: 13px;
+  font-style: italic;
+  opacity: 0.85;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.grammarActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.grammarAcceptBtn {
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.grammarAcceptBtn:hover {
+  background: rgba(34, 197, 94, 0.35);
+  transform: scale(1.03);
+}
+
+/* Responsive grammar overlay */
+@media (max-width: 768px) {
+  .grammarOverlay {
+    width: 92%;
+    bottom: 70px;
+    padding: 12px 16px;
+    border-radius: 12px;
+  }
+
+  .grammarCorrected {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 540px) {
+  .grammarOverlay {
+    width: 95%;
+    bottom: 60px;
+    padding: 10px 14px;
+  }
+
+  .grammarCorrected {
+    font-size: 14px;
+  }
+
+  .grammarExplanation {
+    font-size: 12px;
+  }
+}
+
+/* ================================
    DARK MODE — iOS tokens
 ================================ */
 .dark-mode {
