@@ -253,8 +253,8 @@ export function MatchUser() {
                     <img
                       src={
                         u.country_id
-                          ? `../../../public/assets/flag_pics/${u.country_id}.png`
-                          : `../../../public/assets/flag_picslanguages.png`
+                          ? `/assets/flag_pics/${u.country_id}.png`
+                          : `/assets/flag_picslanguages.png`
                       }
                       alt=""
                       className="star"

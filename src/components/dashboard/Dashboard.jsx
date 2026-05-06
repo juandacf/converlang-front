@@ -380,7 +380,7 @@ export function Dashboard({ user }) {
                 <div className="UserPic">
                   <img
                     className="actualPic"
-                    src={photoPreview || "../../../public/assets/user.png"}
+                    src={photoPreview || "/assets/user.png"}
                     alt=""
                   />
                 </div>
@@ -617,7 +617,7 @@ export function NavBar({ language = "ES" }) {
       <Link to="/dashboard" className="navItem" title="Ir al Inicio">
         <img
 
-          src="../../../public/assets/home.png"
+          src="/assets/home.png"
           alt="Home"
           className="navBarImage"
         />
@@ -625,7 +625,7 @@ export function NavBar({ language = "ES" }) {
       </Link>
       <Link to="/matchUser" className="navItem" title="Buscar personas para practicar">
         <img
-          src="../../../public/assets/friend-request.png"
+          src="/assets/friend-request.png"
           alt="Match"
           className="navBarImage"
         />
@@ -633,7 +633,7 @@ export function NavBar({ language = "ES" }) {
       </Link>
       <Link to="/userChat" className="navItem" title="Ver tus mensajes">
         <img
-          src="../../../public/assets/messages.png"
+          src="/assets/messages.png"
           alt="Messages"
           className="navBarImage"
         />
@@ -641,7 +641,7 @@ export function NavBar({ language = "ES" }) {
       </Link>
       <Link to="/metrics" className="navItem" title="Tus métricas">
         <img
-          src="../../../public/assets/metricas.png"
+          src="/assets/metricas.png"
           alt="Metrics"
           className="navBarImage"
         />

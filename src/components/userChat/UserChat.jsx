@@ -405,7 +405,7 @@ export function UserChat() {
 
                   <img
                     className="userPhoto configButton"
-                    src="../../../public/assets/dots.png"
+                    src="/assets/dots.png"
                     alt=""
                     onClick={() => setShowConfigMenu((prev) => !prev)}
                   />
@@ -458,7 +458,7 @@ export function UserChat() {
                   />
 
                   <img
-                    src="../../../public/assets/send.png"
+                    src="/assets/send.png"
                     alt="send"
                     className="sendMessage inputImage"
                     onClick={sendMessage}
