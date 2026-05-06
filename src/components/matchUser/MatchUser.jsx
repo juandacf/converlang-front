@@ -118,7 +118,7 @@ export function MatchUser() {
   const handleLike = async (user2) => {
     try {
       const body = {
-        user_1: decodedToken.sub,
+        user_1: Number(decodedToken.sub),
         user_2: user2,
       };
 
